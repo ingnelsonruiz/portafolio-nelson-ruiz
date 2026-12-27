@@ -31,5 +31,7 @@
     const M = D.MAQ.map(m => { const u = m.mes.slice(-meses), t = sum(u.map(x => x.t)), r = sum(u.map(x => x.r)), l = sum(u.map(x => x.l)); return { ...m, t, r, l, disp: (t + l) / (t + r + l) * 100, uso: t / (t + l) * 100, falta: m.prox - m.hm, dias: (m.prox - m.hm) / Math.max(1, sum(m.mes.slice(-3).map(x => x.t)) / 91) }; });
     const T = sum(M.map(m => m.t)), R = sum(M.map(m => m.r)), L = sum(M.map(m => m.l)); return { M, disp: (T + L) / (T + R + L) * 100, uso: T / (T + L) * 100, horas: T, taller: R };
   }
-  g.CALC = { sum, media, desv, articulo, resumen, maquinaria };
+  // Repuestos del próximo mantenimiento contra la existencia de la bodega
+  const kit = (D, m) => { const l = m.kit.map(([i, q]) => ({ a: D.ARTS[i], q, falta: Math.max(0, q - D.ARTS[i].st) })); return { l, faltan: l.filter(x => x.falta), costo: sum(l.map(x => x.q * x.a.costo)) }; };
+  g.CALC = { kit, sum, media, desv, articulo, resumen, maquinaria };
 })(typeof window === 'undefined' ? globalThis : window);

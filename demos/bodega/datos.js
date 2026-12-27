@@ -45,8 +45,18 @@
     a.st = st; a.dif = azar() < .14 ? Math.min(st, 1 + (azar() * 3 | 0)) * (azar() < .75 ? -1 : 1) : 0; if (st + a.dif < 0) a.dif = 0;
     ARTS.push(a);
   });
-  const maq = [['Retroexcavadora 01', 'Vía Norte', 172, 9, 8420, 8500], ['Retroexcavadora 02', 'Urbanismo El Prado', 151, 22, 11260, 11250], ['Excavadora de orugas', 'Vía Norte', 168, 12, 6905, 7000], ['Vibrocompactador 10 t', 'Vía Norte', 140, 8, 4310, 4500], ['Motoniveladora', 'Vía Norte', 96, 41, 9780, 9750], ['Minicargador 01', 'Urbanismo El Prado', 133, 10, 3890, 4000], ['Minicargador 02', 'Puente La Vega', 88, 14, 5120, 5250], ['Volqueta doble troque', 'Puente La Vega', 176, 15, 12470, 12500], ['Mezcladora autocargante', 'Puente La Vega', 118, 11, 2760, 3000], ['Planta eléctrica 30 kVA', 'Puente La Vega', 104, 5, 6440, 6500], ['Torre de iluminación', 'Vía Norte', 62, 3, 1980, 2250], ['Cortadora de concreto', 'Taller propio', 37, 28, 1490, 1500]];
-  const MAQ = maq.map(m => ({ n: m[0], obra: m[1], hm: m[4], prox: m[5], mes: Array.from({ length: 12 }, (_, k) => { const f = .85 + azar() * .3 + (k > 8 ? .04 : -.04), t = Math.min(192, Math.round(m[2] * f)), r = Math.min(200 - t, Math.round(m[3] * (.5 + azar()))); return { t, r, l: 200 - t - r }; }) }));
+  // Los modelos son los que Servimaq anuncia en alquiler. Horas, obras, estados y repuestos son simulados.
+  // tipo, modelo, dibujo, obra, horas de alquiler y de taller al mes, horómetro, próximo mantenimiento, estado, repuestos [artículo, cantidad]
+  const maq = [
+    ['Excavadora', 'Komatsu PC-200', 'excavadora', 'Vía Norte', 168, 12, 6905, 7000, 'alquilado', [[0, 2], [1, 1], [2, 2], [12, 6], [13, 8], [14, 4], [6, 5]]],
+    ['Retroexcavadora', 'John Deere 410J', 'retro', 'Urbanismo El Prado', 151, 22, 11260, 11250, 'alquilado', [[0, 1], [1, 1], [2, 2], [12, 4], [3, 1], [14, 3]]],
+    ['Retroexcavadora', 'Bobcat B760', 'retroblanca', 'Vía Norte', 172, 9, 1920, 2000, 'alquilado', [[0, 1], [1, 1], [2, 1], [12, 4], [14, 3]]],
+    ['Minicargador', 'Bobcat S530', 'minicargador', 'Puente La Vega', 133, 10, 3890, 4000, 'alquilado', [[0, 1], [1, 1], [2, 1], [12, 3], [14, 2]]],
+    ['Rodillo compactador', 'CASE W602', 'rodillo', 'Vía Norte', 140, 8, 4310, 4500, 'alquilado', [[0, 1], [1, 1], [2, 1], [12, 4], [14, 2]]],
+    ['Bulldozer', 'CAT D6H', 'bulldozer', '', 96, 41, 9780, 9750, 'taller', [[0, 2], [1, 1], [2, 2], [12, 7], [16, 9], [14, 4]]],
+    ['Bomba de concreto', 'Schwing SP 750', 'bomba', 'Puente La Vega', 88, 14, 5120, 5250, 'alquilado', [[0, 1], [1, 1], [2, 1], [12, 3], [11, 1], [14, 5]]],
+    ['Piloteadora', 'Sany SR150C', 'piloteadora', '', 104, 11, 2760, 3000, 'disponible', [[0, 2], [1, 2], [2, 2], [12, 8], [13, 10], [14, 6]]]];
+  const MAQ = maq.map((m, i) => ({ i, tipo: m[0], n: m[1], dib: m[2], obra: m[3], hm: m[6], prox: m[7], est: m[8], kit: m[9], mes: Array.from({ length: 12 }, (_, k) => { const f = .85 + azar() * .3 + (k > 8 ? .04 : -.04), t = Math.min(192, Math.round(m[4] * f)), r = Math.min(200 - t, Math.round(m[5] * (.5 + azar()))); return { t, r, l: 200 - t - r }; }) }));
   const totalTaller = MAQ.reduce((z, m) => z + m.mes.reduce((x, y) => x + y.r, 0), 0), PAROS = [['Falta de repuesto', .35], ['Mantenimiento preventivo', .27], ['Falla hidráulica', .19], ['Llantas', .11], ['Falla eléctrica', .08]].map(p => [p[0], Math.round(p[1] * totalTaller)]); PAROS[4][1] += totalTaller - PAROS.reduce((z, p) => z + p[1], 0);
   g.DATOS = { SEM, HOY, fechaSem, ZONAS, OBRAS, CATS: ['Repuestos', 'Lubricantes', 'Herramientas', 'Protección personal', 'Materiales'], ARTS, MOVS, MAQ, PAROS };
 })(typeof window === 'undefined' ? globalThis : window);
