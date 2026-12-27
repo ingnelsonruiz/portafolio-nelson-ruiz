@@ -1,0 +1,11 @@
+// node demos/obras/prueba.js
+require('./datos.js'); require('./calculos.js'); const D = OBRA, C = OCALC; let ok = 0; const t = (n, c) => { if (!c) throw Error('FALLA: ' + n); ok++; }, ig = (a, b, e = 1) => Math.abs(a - b) < e;
+for (const op of [{}, { acero: 20 }, { lluvia: 3 }, { cuad: 6 }, { cuad: 14 }, { ov: { 6: .5 } }, { ov: { 6: 1 } }, { ov: { 6: 0 } }, { ov: { 13: .2 } }]) {
+  const m = C.modelo(D, op), e = JSON.stringify(op);
+  t('plan termina en 100 ' + e, ig(m.PV(m.finPlan), m.bac)); t('real termina en 100 ' + e, ig(m.EV(m.fin), m.bac)); t('costo final ' + e, ig(m.AC(m.fin), m.eac, 2));
+  m.A.forEach(x => { let v = -1, c = -1; for (let w = 0; w <= 60; w += .5) { const r = x.real(w), k = x.costo(w); t('avance no baja ' + x.a.n + e + w, r >= v - 1e-9 && r <= 1); t('costo no baja ' + x.a.n + e + w, k >= c - 1e-6); v = r; c = k; } t('avance al corte ' + x.a.n + e, ig(x.real(D.H), x.av, 1e-9)); if (x.av === 0) t('no empieza antes del corte ' + x.a.n, x.ini >= D.H); });
+  const I = C.insumos(m); t('insumos = presupuesto ' + e, ig(C.sum(I.map(i => i.v)), m.bac, m.bac * 1e-4)); t('usado <= total ' + e, I.every(i => i.usado <= i.total + 1e-6 && i.n4 >= -1e-6));
+  const q = C.caja(m); t('ingresos = contrato ' + e, ig(C.sum(q.F.map(f => f.ing)), q.con, 2)); t('egresos ' + e, ig(C.sum(q.F.map(f => f.egr)), m.eac + m.bac * D.AIU.a, 2)); t('acaba con todo gastado ' + e, ig(q.final, q.con - m.eac - m.bac * D.AIU.a, 5));
+}
+const b = C.modelo(D), a = C.modelo(D, { acero: 20 }), l = C.modelo(D, { lluvia: 3 }), k = C.modelo(D, { cuad: 6 }); t('acero sube el costo', a.eac > b.eac && a.fin === b.fin); t('lluvia atrasa', l.fin > b.fin && ig(l.eac, b.eac)); t('cuadrilla acelera', k.fin <= b.fin && k.eac > b.eac);
+const q = C.caja(b); console.log(ok, 'pruebas OK', { bac: b.bac, eac: Math.round(b.eac), avance: b.avance.toFixed(1), plan: b.plan.toFixed(1), spi: b.spi.toFixed(2), cpi: b.cpi.toFixed(2), fin: b.fin.toFixed(1), finPlan: b.finPlan, lluvia: l.fin.toFixed(1), cuad: k.fin.toFixed(1), minCaja: Math.round(q.min.saldo), sem: q.min.w, final: Math.round(q.final) }); b.A.forEach(x => console.log(x.a.n.padEnd(32), Math.round(x.bac), (x.av * 100).toFixed(0), x.ini.toFixed(1), x.fin.toFixed(1), 'plan', x.a.s + x.a.d));
