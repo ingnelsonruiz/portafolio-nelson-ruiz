@@ -3,7 +3,7 @@ P=[
 ("bodega","Centro de control de bodega y maquinaria","inventario","bodega","demos/bodega.html","Abrir el centro de control",
  "Siete pantallas para manejar una bodega con datos: qué se acaba, qué sobra, qué comprar y qué máquina va a parar. Todo responde a los filtros.",
  ["Tablero con seis indicadores y seis gráficos. Cada indicador explica cómo se calcula.","Bodega en 3D: el color y la altura de cada caja muestran su estado.","Lista de compra que se recalcula si el proveedor se demora o si se exige más disponibilidad.","Maquinaria: ocho equipos con su ficha. Revisa si la bodega tiene los repuestos del próximo mantenimiento.","Movimientos, conteo físico, descargas y manual de uso."],
- "Diseño, cálculos y desarrollo","JavaScript y SVG, sin librerías de gráficos","Demostración de 2026 con datos simulados; solo los modelos de los equipos son reales. Se inspira en mi trabajo como jefe de bodegas y maquinaria en Servimaq; no es el sistema de esa empresa."),
+ "Diseño, cálculos y desarrollo","JavaScript y SVG, sin librerías de gráficos","Demostración de 2026 con datos simulados; solo los equipos y sus fotos son reales. Se inspira en mi trabajo como jefe de bodegas y maquinaria en Servimaq; no es el sistema de esa empresa."),
 ("obras","Control de obras civiles","inventario","obras","demos/obras.html","Abrir el prototipo",
  "Prototipo funcional para comparar cuánto se ha construido con cuánto se ha gastado, partida por partida.",
  ["Avance físico frente a presupuesto y costo ejecutado.","Aviso de las partidas que gastan más de lo que avanzan.","Proyección del costo final al ritmo actual."],
