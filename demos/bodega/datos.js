@@ -45,7 +45,7 @@
     a.st = st; a.dif = azar() < .14 ? Math.min(st, 1 + (azar() * 3 | 0)) * (azar() < .75 ? -1 : 1) : 0; if (st + a.dif < 0) a.dif = 0;
     ARTS.push(a);
   });
-  // Los modelos son los que Servimaq anuncia en alquiler. Horas, obras, estados y repuestos son simulados.
+  // Los modelos son los equipos que Nelson tuvo a cargo en Servimaq. Horas, obras, estados y repuestos son simulados.
   // tipo, modelo, dibujo, obra, horas de alquiler y de taller al mes, horómetro, próximo mantenimiento, estado, repuestos [artículo, cantidad]
   const maq = [
     ['Excavadora', 'Komatsu PC-200', 'excavadora', 'Vía Norte', 168, 12, 6905, 7000, 'alquilado', [[0, 2], [1, 1], [2, 2], [12, 6], [13, 8], [14, 4], [6, 5]]],
