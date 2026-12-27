@@ -28,12 +28,20 @@ P=[
  "Red neuronal que clasifica radiografías de tórax pediátricas y muestra en qué zona se fijó para decidir.",
  ["97,42 % de exactitud en 814 radiografías que el modelo nunca vio.","Detectó 581 de 593 neumonías.","Mapa de calor que explica cada resultado."],
  "Integrante de un equipo de 4, Especialización en IA, CUN","Python, PyTorch, ONNX, Streamlit","Trabajo académico de 2026. No es un dispositivo médico."),
-("tableros","Historias contadas con datos","datos","palmira",None,None,
- "Dos tableros interactivos hechos con datos públicos: la salud de Palmira en 2020 y 2021, y el conflicto armado en Colombia.",
- ["Palmira: 43.243 casos y 38 enfermedades.","Conflicto armado: evolución de 2010 a 2024.","Gráficos que llevan al lector de la pregunta a la conclusión."],
- "Análisis, diseño y desarrollo","JavaScript, Chart.js, Plotly, D3","Trabajos académicos en la UNAD, 2026."),
+("aviacion","Error humano en la aviación","datos","aviacion","https://asrs-analysis.vercel.app/","Abrir la plataforma",
+ "Plataforma web que analiza 1.003 reportes voluntarios de seguridad aérea del sistema ASRS de la NASA.",
+ ["Exploración de anomalías, factores humanos y fases de vuelo.","Análisis de los relatos y agrupación en perfiles de operación.","Índice de complejidad y 16 estrategias para reducir el error."],
+ "Apoyo técnico al autor","Python, JavaScript, análisis de texto","Trabajo de grado de Cristhian Alexander Rodríguez Santanilla, Maestría en Ciencia de Datos y Analítica, UNAD, 2026."),
+("palmira","Palmira: una sindemia revelada","datos","palmira",None,None,
+ "Tablero interactivo sobre la salud de Palmira en 2020 y 2021, hecho con datos abiertos.",
+ ["43.243 casos y 38 enfermedades.","Lleva al lector de la pregunta a la conclusión, gráfico a gráfico."],
+ "Análisis, diseño y desarrollo","JavaScript y gráficos interactivos","Trabajo académico en la UNAD, 2026."),
+("conflicto","Conflicto armado en Colombia","datos","conflicto",None,None,
+ "Tablero que cuenta con datos la evolución de los eventos y sus víctimas entre 2010 y 2024.",
+ ["18.061 eventos y 25.789 personas afectadas en los datos analizados.","Evolución por año y distribución de heridos y asesinados."],
+ "Análisis, diseño y desarrollo","JavaScript y gráficos interactivos","Trabajo académico en la UNAD, 2026."),
 ]
-CORTO=dict(bodega="Bodega y maquinaria",obras="Obras civiles",farmared="Inventario en red",prestamos="Gestión de créditos",dusakawi="Dusakawi 360",piyaya="Medicamentos",neumonia="IA en radiografías",tableros="Tableros de datos")
+CORTO=dict(bodega="Bodega y maquinaria",obras="Obras civiles",farmared="Inventario en red",prestamos="Gestión de créditos",dusakawi="Dusakawi 360",piyaya="Medicamentos",neumonia="IA en radiografías",aviacion="Seguridad aérea",palmira="Salud en Palmira",conflicto="Conflicto armado")
 def caja(p): return f'<a class="caja" href="#{p[0]}"><i class="tapa"></i><i class="lado iz"></i><i class="lado"></i><div class="cara"><img src="img/{p[3]}.jpg" alt=""><span>{CORTO[p[0]]}</span></div></a>'
 def pro(p):
     id,t,cat,img,url,lab,txt,li,rol,tec,est=p
@@ -58,7 +66,7 @@ html=f'''<!DOCTYPE html>
 <div class="acciones"><a class="boton" href="#proyectos">Ver proyectos</a><a class="boton claro" href="Hoja-de-vida-Nelson-Ruiz.pdf" download>Descargar hoja de vida</a></div></div>
 <img src="img/nelson.jpg" alt="Nelson Javier Ruiz Lozano" width="291" height="368"></div>
 <nav class="estante" aria-label="Proyectos en la estantería"><div class="rack" id="rack"><i class="poste i fondo"></i><i class="poste d fondo"></i><i class="poste i"></i><i class="poste d"></i>
-<div class="nivel">{"".join(map(caja,P[:4]))}</div><div class="nivel">{"".join(map(caja,P[4:]))}</div></div></nav></div></section>
+<div class="nivel">{"".join(map(caja,P[:5]))}</div><div class="nivel">{"".join(map(caja,P[5:]))}</div></div></nav></div></section>
 <section class="zona" id="proyectos"><div class="ancho"><h2>Lo que he construido</h2><p>Cada proyecto dice cuál fue mi papel y si está en uso, es académico o es una demostración.</p>
 <div class="filtro" role="group" aria-label="Filtrar proyectos">{"".join(f'<button type="button" data-f="{k}" aria-pressed="{"true" if k=="todos" else "false"}">{v}</button>' for k,v in [("todos","Todos"),("inventario","Inventarios y obras"),("finanzas","Finanzas"),("salud","Salud"),("datos","IA y datos")])}</div>
 {"".join(map(pro,P))}</div></section>
