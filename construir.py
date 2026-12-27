@@ -51,11 +51,16 @@ def pro(p):
     id,t,cat,img,url,lab,txt,li,rol,tec,est=p
     im=f'<img src="img/{img}.jpg" alt="Pantalla de {t}" width="1200" height="750" loading="lazy">'
     if url: im=f'<a href="{url}" aria-label="{lab}: {t}">{im}</a>'
+    if id=='bodega': im=f'<div class="izq">{im}{MINI}</div>'
     b=f'<a class="boton azul" href="{url}">{lab}</a>' if url else ''
     return f'<article class="pro{" estrella" if id=="bodega" else ""}" id="{id}" data-cat="{cat}">{im}<div><h3>{t}</h3><p>{txt}</p><ul>{"".join("<li>"+x+"</li>" for x in li)}</ul><dl class="ficha"><dt>Mi papel</dt><dd>{rol}</dd><dt>Tecnología</dt><dd>{tec}</dd><dt>Estado</dt><dd>{est}</dd></dl>{b}</div></article>'
-import json
+import json,re
 C=json.load(open('cursos.json',encoding='utf-8'))
 DIP=[("a1","Especialista en Ciencia de Datos y Analítica","UNAD, abril de 2026"),("a2a","Ingeniero de Sistemas","UNAD, junio de 2006"),("a3a","Tecnólogo en Sistemas","Centrosistemas, 1998"),("a4","Matrícula profesional vigente","COPNIA, certificado de enero de 2026")]
+def cuenta(p): return sum(bool(re.search(p,c['t'])) for c in C)
+HER=[("SQL",f"Respaldo: {cuenta('SQL')} cursos de SQL y sistemas en uso sobre PostgreSQL."),("Python",f"Respaldo: {cuenta('Python')} cursos de Python y la especialización en Ciencia de Datos."),("Power BI",f"Respaldo: {cuenta('Power BI')} cursos de Power BI de Microsoft."),("Excel","Respaldo: Excel avanzado, aplicado a informes y control de datos."),("R",f"Respaldo: curso de visualización de datos con R, de IBM.")]
+HECHOS=[("Especialista en Ciencia de Datos","Grado en la UNAD, abril de 2026"),("Dos posgrados en curso","Maestría en Ciencia de Datos y especialización en IA"),("Más de 7 años en inventarios","Bodegas, maquinaria y fábrica"),("Cuatro sistemas en uso","Tres en salud y uno en finanzas")]
+MINI='''<div class="mini"><div class="mc"><h4>¿Y si el proveedor se demora?</h4><div id="mdem" role="group" aria-label="Demora del proveedor"><button type="button" data-v="0">Lo normal</button><button type="button" data-v="50">50 % más</button><button type="button" data-v="100">El doble</button></div></div><div id="m3"></div><div class="mr"><b id="mn"></b><span>artículos por comprar</span><strong id="mv"></strong><p id="mt" role="status"></p><a href="demos/bodega.html#compras">Ver la lista de compra</a></div></div>'''
 def diploma(f,t,d): return f'<button type="button" class="ver" data-img="img/certificados/{f}.jpg" data-t="{t}. {d}"><img src="img/certificados/{f}.jpg" alt="" loading="lazy"><b>{t}</b><span>{d}</span></button>'
 COL={'Inventarios':'#ffc21a','Análisis y tableros':'#2f7df0','Ciencia de datos e IA':'#9a52e0','Programación y bases de datos':'#0fa08f','Sistemas y seguridad':'#6480ab','Congresos y gestión pública':'#ee6c1b'}
 from iconos_cursos import portada
@@ -79,12 +84,16 @@ html=f'''<!DOCTYPE html>
 <meta name="description" content="Portafolio de Nelson Javier Ruiz Lozano: gestión de inventarios y bodegas, análisis de datos y desarrollo de aplicaciones.">
 <meta name="claude:search" content="Portafolio personal de Nelson Javier Ruiz Lozano. Una estantería de bodega en 3D muestra sus proyectos de inventarios, salud, finanzas y datos, con dos prototipos que se pueden usar, su trayectoria y su contacto."><link rel="stylesheet" href="css/base.css"><link rel="stylesheet" href="css/portada.css"></head><body>
 <header><div class="ancho"><b>Nelson Ruiz Lozano</b><a href="#proyectos">Proyectos</a><a href="#trayectoria">Trayectoria</a><a href="#formacion">Formación</a><a href="#cursos">Cursos</a><a href="#contacto">Contacto</a></div></header>
-<main><section class="hero"><div class="ancho"><div class="saludo"><div><h1>Pongo en orden bodegas y datos</h1>
-<p>Soy Nelson Javier Ruiz Lozano, ingeniero de sistemas y especialista en ciencia de datos. Dirigí bodegas, maquinaria y una fábrica. Hoy construyo las herramientas que me habría gustado tener allá.</p>
-<div class="acciones"><a class="boton" href="demos/bodega.html">Abrir el centro de control de bodega</a><a class="boton azul" href="#proyectos">Ver proyectos</a><a class="boton claro" href="Hoja-de-vida-Nelson-Ruiz.pdf" download>Descargar hoja de vida</a></div></div>
-<img src="img/nelson.jpg" alt="Nelson Javier Ruiz Lozano" width="291" height="368"></div>
-<nav class="estante" aria-label="Proyectos en la estantería"><div class="rack" id="rack"><i class="poste i fondo"></i><i class="poste d fondo"></i><i class="poste i"></i><i class="poste d"></i>
-<div class="nivel">{"".join(map(caja,P[:5]))}</div><div class="nivel">{"".join(map(caja,P[5:]))}</div></div></nav></div></section>
+<main><section class="hero"><svg id="onda" viewBox="0 0 1000 200" preserveAspectRatio="none" aria-hidden="true"></svg><div class="ancho">
+<div class="saludo"><div><div class="yo"><img src="img/nelson.jpg" alt="Foto de Nelson Javier Ruiz Lozano" width="291" height="368"><p><b>Nelson Javier Ruiz Lozano</b>Ingeniero de Sistemas<br>Especialista en Ciencia de Datos y Analítica</p></div>
+<h1>Analizo los datos de una bodega porque ya dirigí una</h1>
+<p class="lema">Construyo los tableros y sistemas que muestran qué se acaba, qué sobra y qué hay que comprar. Trabajo con Power BI, SQL, Python, Excel avanzado y R.</p>
+<div class="acciones"><a class="boton" href="demos/bodega.html">Abrir el centro de control</a><a class="boton claro" href="Hoja-de-vida-Nelson-Ruiz.pdf" download>Descargar hoja de vida</a></div></div>
+<div class="consola" id="consola"><h2>¿Qué se agota primero en la bodega?</h2><p>La misma pregunta, resuelta en cinco herramientas</p><div id="lengs" role="group" aria-label="Herramienta">{"".join(f'<button type="button" data-k="{k}" data-r="{r}" aria-pressed="false">{k}</button>' for k,r in HER)}</div>
+<pre tabindex="0" aria-label="Código"><code id="codigo"></code></pre><p id="respaldo"></p><ol id="resp"></ol><small>Días que alcanza cada artículo, calculados ahora mismo con datos simulados.</small></div></div>
+<dl class="hechos">{"".join(f"<div><dt>{a}</dt><dd>{b}</dd></div>" for a,b in HECHOS)}</dl></div>
+<div class="piso"><div class="ancho"><h2>Tome un proyecto de la estantería</h2><nav class="estante" aria-label="Proyectos en la estantería"><div class="rack" id="rack"><i class="poste i fondo"></i><i class="poste d fondo"></i><i class="poste i"></i><i class="poste d"></i>
+<div class="nivel">{"".join(map(caja,P[:5]))}</div><div class="nivel">{"".join(map(caja,P[5:]))}</div></div></nav></div></div></section>
 <section class="zona" id="proyectos"><div class="ancho"><h2>Lo que he construido</h2><p>Cada proyecto dice cuál fue mi papel y si está en uso, es académico o es una demostración.</p>
 <div class="filtro" role="group" aria-label="Filtrar proyectos">{"".join(f'<button type="button" data-f="{k}" aria-pressed="{"true" if k=="todos" else "false"}">{v}</button>' for k,v in [("todos","Todos"),("inventario","Inventarios y obras"),("finanzas","Finanzas"),("salud","Salud"),("datos","IA y datos")])}</div>
 {"".join(map(pro,P))}</div></section>
@@ -113,5 +122,5 @@ const vi=document.getElementById('visor');document.querySelectorAll('.ver').forE
 vi.onclick=e=>{{if(e.target===vi||e.target.closest('button'))vi.close()}};
 const r=document.getElementById('rack');
 if(matchMedia('(hover:hover) and (min-width:861px) and (prefers-reduced-motion:no-preference)').matches)r.parentElement.addEventListener('pointermove',e=>{{const b=r.parentElement.getBoundingClientRect();r.style.setProperty('--ry',((e.clientX-b.left)/b.width-.5)*22+'deg');r.style.setProperty('--rx',(6-((e.clientY-b.top)/b.height)*7)+'deg')}});
-</script><script src="js/formacion.js"></script></body></html>'''
+</script><script src="demos/bodega/datos.js"></script><script src="demos/bodega/calculos.js"></script><script src="demos/bodega/graficos.js"></script><script src="js/portada.js"></script><script src="js/formacion.js"></script></body></html>'''
 open('index.html','w').write(html)
