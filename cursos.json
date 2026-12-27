@@ -1,201 +1,94 @@
 [
 {
-"t": "Process Data from Dirty to Clean",
-"e": "Google",
-"f": "Feb 2026",
-"url": "https://www.coursera.org/account/accomplishments/verify/4RTTY0S2QJBP",
-"img": null
-},
-{
-"t": "Prepare Data for Exploration",
-"e": "Google",
-"f": "Feb 2026",
-"url": "https://www.coursera.org/account/accomplishments/verify/6IV8MY49NUII",
-"img": null
-},
-{
-"t": "Ask Questions to Make Data-Driven Decisions",
-"e": "Google",
-"f": "Ene 2026",
-"url": "https://coursera.org/share/06d946051b34dc4c51b9743866b25a68",
-"img": null
-},
-{
-"t": "Foundations: Data, Data, Everywhere",
-"e": "Google",
-"f": "Ene 2026",
-"url": "https://coursera.org/share/850557da36c415d05230ac6282b9412a",
-"img": null
-},
-{
-"t": "SQL Foundations",
-"e": "Microsoft",
-"f": "Ene 2026",
-"url": "https://coursera.org/share/5c74d634c9804538abbf1677becb063d",
-"img": 11
-},
-{
-"t": "Introducción a los conceptos de Machine Learning",
-"e": "Microsoft",
-"f": "Ene 2026",
-"url": "https://learn.microsoft.com/es-mx/users/nelsonjavierruizlozano-1663/achievements/wv4883hn",
-"img": 10
-},
-{
-"t": "Introducción a los conceptos de inteligencia artificial",
-"e": "Microsoft",
-"f": "Ene 2026",
-"url": "https://learn.microsoft.com/es-mx/users/nelsonjavierruizlozano-1663/achievements/nmkw7acf",
-"img": 9
-},
-{
-"t": "Limpiar, transformar y cargar datos en Power BI",
-"e": "Microsoft",
-"f": "Feb 2025",
-"url": "https://learn.microsoft.com/es-mx/users/nelsonjavierruizlozano-1663/achievements/yqhg3gzr",
-"img": 4
-},
-{
-"t": "Obtener datos en Power BI",
-"e": "Microsoft",
-"f": "Feb 2025",
-"url": "https://learn.microsoft.com/es-mx/users/nelsonjavierruizlozano-1663/achievements/hagdlwr8",
-"img": 6
-},
-{
-"t": "Diseñar un modelo semántico en Power BI",
-"e": "Microsoft",
-"f": "Feb 2025",
-"url": "https://learn.microsoft.com/es-mx/users/nelsonjavierruizlozano-1663/achievements/kgvyv2tb",
-"img": 2
-},
-{
-"t": "Elección de un marco de modelo de Power BI",
-"e": "Microsoft",
-"f": "Feb 2025",
-"url": "https://learn.microsoft.com/es-mx/users/nelsonjavierruizlozano-1663/achievements/9xs4tg9u",
-"img": 3
+"t": "Manejo y Control de Inventarios",
+"e": "SENA",
+"f": "2009",
+"cod": "SGCV20091425762",
+"img": null,
+"inv": true,
+"tema": "Inventarios",
+"a": "2009"
 },
 {
 "t": "Diseñar informes de Power BI",
 "e": "Microsoft",
 "f": "Feb 2025",
 "url": "https://learn.microsoft.com/es-mx/users/nelsonjavierruizlozano-1663/achievements/cftpsf59",
-"img": 1
+"img": 1,
+"tema": "Análisis y tableros",
+"a": "2025"
 },
 {
-"t": "Crear informes interactivos con Copilot para Power BI",
+"t": "SQL Foundations",
 "e": "Microsoft",
-"f": "Feb 2025",
-"url": "https://learn.microsoft.com/es-mx/users/nelsonjavierruizlozano-1663/achievements/kgvy297b",
-"img": 5
+"f": "Ene 2026",
+"url": "https://coursera.org/share/5c74d634c9804538abbf1677becb063d",
+"img": 11,
+"tema": "Programación y bases de datos",
+"a": "2026"
 },
 {
-"t": "Introducción a la compilación con Power BI",
+"t": "Introducción a los conceptos de inteligencia artificial",
 "e": "Microsoft",
-"f": "Feb 2025",
-"url": "https://learn.microsoft.com/es-mx/users/nelsonjavierruizlozano-1663/achievements/es7nfelp",
-"img": 7
-},
-{
-"t": "Descripción del análisis de datos",
-"e": "Microsoft",
-"f": "Feb 2025",
-"url": "https://learn.microsoft.com/es-mx/users/nelsonjavierruizlozano-1663/achievements/876jtaqw",
-"img": 8
-},
-{
-"t": "Análisis de un extremo a otro con Microsoft Fabric",
-"e": "Microsoft",
-"f": "Feb 2025",
-"url": "https://learn.microsoft.com/es-mx/users/nelsonjavierruizlozano-1663/achievements/kgvymr4b",
-"img": 0
-},
-{
-"t": "Tools for Data Science",
-"e": "IBM",
 "f": "Ene 2026",
-"url": "https://coursera.org/share/ae72ac0a74d0265e76b7efeb9bb820dc",
-"img": null
-},
-{
-"t": "What is Data Science?",
-"e": "IBM",
-"f": "Ene 2026",
-"url": "https://coursera.org/share/aa75cf6300a7f341a35fe2f4d3a9358a",
-"img": null
-},
-{
-"t": "Data Science Orientation (insignia)",
-"e": "IBM",
-"f": "Ene 2026",
-"url": "https://www.credly.com/badges/96458569-677f-4fa2-92f5-00184a258989/public_url",
-"img": null
-},
-{
-"t": "Prompt Engineering for Everyone",
-"e": "IBM",
-"f": "Ene 2026",
-"url": "https://courses.cognitiveclass.ai/certificates/0080e2631d8d452cb9c2a9d5762e22f5",
-"img": null
-},
-{
-"t": "Data Visualization with R",
-"e": "IBM",
-"f": "Dic 2025",
-"url": "https://courses.cognitiveclass.ai/certificates/5a4e61d6302744aba3f988e1909498ef",
-"img": null
-},
-{
-"t": "Data Fundamentals (insignia)",
-"e": "IBM",
-"f": "Nov 2025",
-"url": "https://www.credly.com/badges/a1eb2eec-2007-413a-95bb-647b78f79c3f/public_url",
-"img": null
+"url": "https://learn.microsoft.com/es-mx/users/nelsonjavierruizlozano-1663/achievements/nmkw7acf",
+"img": 9,
+"tema": "Ciencia de datos e IA",
+"a": "2026"
 },
 {
 "t": "Data Visualization with Python",
 "e": "IBM",
 "f": "Nov 2025",
 "url": "https://courses.cognitiveclass.ai/certificates/a162fb5cdd79473cb6ff04b53c80e09f",
-"img": null
+"img": null,
+"tema": "Análisis y tableros",
+"a": "2025"
 },
 {
-"t": "Python 101 for Data Science",
-"e": "IBM",
-"f": "Jul 2025",
-"url": "https://courses.cognitiveclass.ai/certificates/ee57c70ed1cb467ba3053d96b5a6b1b9",
-"img": null
+"t": "Análisis de un extremo a otro con Microsoft Fabric",
+"e": "Microsoft",
+"f": "Feb 2025",
+"url": "https://learn.microsoft.com/es-mx/users/nelsonjavierruizlozano-1663/achievements/kgvymr4b",
+"img": 0,
+"tema": "Análisis y tableros",
+"a": "2025"
 },
 {
 "t": "Python for Data Science (insignia)",
 "e": "IBM",
 "f": "Jul 2025",
 "url": "https://www.credly.com/badges/5e1caf96-8dc1-43be-892a-33f8a6110852/public_url",
-"img": null
+"img": null,
+"tema": "Programación y bases de datos",
+"a": "2025"
 },
 {
-"t": "Big Data 101",
+"t": "Prompt Engineering for Everyone",
 "e": "IBM",
-"f": "Abr 2025",
-"url": "https://courses.cognitiveclass.ai/certificates/054981df7fbb43b8a1cc2969bfeaca5f",
-"img": null
+"f": "Ene 2026",
+"url": "https://courses.cognitiveclass.ai/certificates/0080e2631d8d452cb9c2a9d5762e22f5",
+"img": null,
+"tema": "Ciencia de datos e IA",
+"a": "2026"
 },
 {
-"t": "Manejo y Control de Inventarios",
-"e": "SENA",
-"f": "2009",
-"cod": "SGCV20091425762",
-"img": null,
-"inv": true
+"t": "Crear informes interactivos con Copilot para Power BI",
+"e": "Microsoft",
+"f": "Feb 2025",
+"url": "https://learn.microsoft.com/es-mx/users/nelsonjavierruizlozano-1663/achievements/kgvy297b",
+"img": 5,
+"tema": "Análisis y tableros",
+"a": "2025"
 },
 {
-"t": "Diseño de Base de Datos en SQL",
-"e": "SENA",
-"f": "2009",
-"cod": "SGCV20091544043",
+"t": "Process Data from Dirty to Clean",
+"e": "Google",
+"f": "Feb 2026",
+"url": "https://www.coursera.org/account/accomplishments/verify/4RTTY0S2QJBP",
 "img": null,
-"inv": false
+"tema": "Análisis y tableros",
+"a": "2026"
 },
 {
 "t": "Auditoría Informática",
@@ -203,7 +96,172 @@
 "f": "2009",
 "cod": "SGCV20091443672",
 "img": null,
-"inv": false
+"inv": false,
+"tema": "Sistemas y seguridad",
+"a": "2009"
+},
+{
+"t": "Diseño de Base de Datos en SQL",
+"e": "SENA",
+"f": "2009",
+"cod": "SGCV20091544043",
+"img": null,
+"inv": false,
+"tema": "Programación y bases de datos",
+"a": "2009"
+},
+{
+"t": "Introducción a los conceptos de Machine Learning",
+"e": "Microsoft",
+"f": "Ene 2026",
+"url": "https://learn.microsoft.com/es-mx/users/nelsonjavierruizlozano-1663/achievements/wv4883hn",
+"img": 10,
+"tema": "Ciencia de datos e IA",
+"a": "2026"
+},
+{
+"t": "Limpiar, transformar y cargar datos en Power BI",
+"e": "Microsoft",
+"f": "Feb 2025",
+"url": "https://learn.microsoft.com/es-mx/users/nelsonjavierruizlozano-1663/achievements/yqhg3gzr",
+"img": 4,
+"tema": "Análisis y tableros",
+"a": "2025"
+},
+{
+"t": "Obtener datos en Power BI",
+"e": "Microsoft",
+"f": "Feb 2025",
+"url": "https://learn.microsoft.com/es-mx/users/nelsonjavierruizlozano-1663/achievements/hagdlwr8",
+"img": 6,
+"tema": "Análisis y tableros",
+"a": "2025"
+},
+{
+"t": "Diseñar un modelo semántico en Power BI",
+"e": "Microsoft",
+"f": "Feb 2025",
+"url": "https://learn.microsoft.com/es-mx/users/nelsonjavierruizlozano-1663/achievements/kgvyv2tb",
+"img": 2,
+"tema": "Análisis y tableros",
+"a": "2025"
+},
+{
+"t": "Elección de un marco de modelo de Power BI",
+"e": "Microsoft",
+"f": "Feb 2025",
+"url": "https://learn.microsoft.com/es-mx/users/nelsonjavierruizlozano-1663/achievements/9xs4tg9u",
+"img": 3,
+"tema": "Análisis y tableros",
+"a": "2025"
+},
+{
+"t": "Introducción a la compilación con Power BI",
+"e": "Microsoft",
+"f": "Feb 2025",
+"url": "https://learn.microsoft.com/es-mx/users/nelsonjavierruizlozano-1663/achievements/es7nfelp",
+"img": 7,
+"tema": "Análisis y tableros",
+"a": "2025"
+},
+{
+"t": "Descripción del análisis de datos",
+"e": "Microsoft",
+"f": "Feb 2025",
+"url": "https://learn.microsoft.com/es-mx/users/nelsonjavierruizlozano-1663/achievements/876jtaqw",
+"img": 8,
+"tema": "Análisis y tableros",
+"a": "2025"
+},
+{
+"t": "Prepare Data for Exploration",
+"e": "Google",
+"f": "Feb 2026",
+"url": "https://www.coursera.org/account/accomplishments/verify/6IV8MY49NUII",
+"img": null,
+"tema": "Análisis y tableros",
+"a": "2026"
+},
+{
+"t": "Ask Questions to Make Data-Driven Decisions",
+"e": "Google",
+"f": "Ene 2026",
+"url": "https://coursera.org/share/06d946051b34dc4c51b9743866b25a68",
+"img": null,
+"tema": "Análisis y tableros",
+"a": "2026"
+},
+{
+"t": "Foundations: Data, Data, Everywhere",
+"e": "Google",
+"f": "Ene 2026",
+"url": "https://coursera.org/share/850557da36c415d05230ac6282b9412a",
+"img": null,
+"tema": "Análisis y tableros",
+"a": "2026"
+},
+{
+"t": "Tools for Data Science",
+"e": "IBM",
+"f": "Ene 2026",
+"url": "https://coursera.org/share/ae72ac0a74d0265e76b7efeb9bb820dc",
+"img": null,
+"tema": "Ciencia de datos e IA",
+"a": "2026"
+},
+{
+"t": "What is Data Science?",
+"e": "IBM",
+"f": "Ene 2026",
+"url": "https://coursera.org/share/aa75cf6300a7f341a35fe2f4d3a9358a",
+"img": null,
+"tema": "Ciencia de datos e IA",
+"a": "2026"
+},
+{
+"t": "Data Science Orientation (insignia)",
+"e": "IBM",
+"f": "Ene 2026",
+"url": "https://www.credly.com/badges/96458569-677f-4fa2-92f5-00184a258989/public_url",
+"img": null,
+"tema": "Ciencia de datos e IA",
+"a": "2026"
+},
+{
+"t": "Data Visualization with R",
+"e": "IBM",
+"f": "Dic 2025",
+"url": "https://courses.cognitiveclass.ai/certificates/5a4e61d6302744aba3f988e1909498ef",
+"img": null,
+"tema": "Análisis y tableros",
+"a": "2025"
+},
+{
+"t": "Data Fundamentals (insignia)",
+"e": "IBM",
+"f": "Nov 2025",
+"url": "https://www.credly.com/badges/a1eb2eec-2007-413a-95bb-647b78f79c3f/public_url",
+"img": null,
+"tema": "Análisis y tableros",
+"a": "2025"
+},
+{
+"t": "Python 101 for Data Science",
+"e": "IBM",
+"f": "Jul 2025",
+"url": "https://courses.cognitiveclass.ai/certificates/ee57c70ed1cb467ba3053d96b5a6b1b9",
+"img": null,
+"tema": "Programación y bases de datos",
+"a": "2025"
+},
+{
+"t": "Big Data 101",
+"e": "IBM",
+"f": "Abr 2025",
+"url": "https://courses.cognitiveclass.ai/certificates/054981df7fbb43b8a1cc2969bfeaca5f",
+"img": null,
+"tema": "Ciencia de datos e IA",
+"a": "2025"
 },
 {
 "t": "Controles y Seguridad Informática",
@@ -211,7 +269,9 @@
 "f": "2009",
 "cod": "SGCV20091443693",
 "img": null,
-"inv": false
+"inv": false,
+"tema": "Sistemas y seguridad",
+"a": "2009"
 },
 {
 "t": "Calidad del Software",
@@ -219,7 +279,9 @@
 "f": "2009",
 "cod": "SGCV20091240390",
 "img": null,
-"inv": false
+"inv": false,
+"tema": "Programación y bases de datos",
+"a": "2009"
 },
 {
 "t": "Fundamentación de Base de Datos",
@@ -227,7 +289,9 @@
 "f": "2009",
 "cod": "SGCV20091113480",
 "img": null,
-"inv": false
+"inv": false,
+"tema": "Programación y bases de datos",
+"a": "2009"
 },
 {
 "t": "Arquitectura de Computadores",
@@ -235,7 +299,9 @@
 "f": "2009",
 "cod": "SGCV20091365178",
 "img": null,
-"inv": false
+"inv": false,
+"tema": "Sistemas y seguridad",
+"a": "2009"
 },
 {
 "t": "Ensamble y Mantenimiento de Computadores",
@@ -243,7 +309,9 @@
 "f": "2009",
 "cod": "SGCV20091334112",
 "img": null,
-"inv": false
+"inv": false,
+"tema": "Sistemas y seguridad",
+"a": "2009"
 },
 {
 "t": "Competencias para Uso Productivo de Internet",
@@ -251,7 +319,9 @@
 "f": "2009",
 "cod": "SGCV20091515406",
 "img": null,
-"inv": false
+"inv": false,
+"tema": "Sistemas y seguridad",
+"a": "2009"
 },
 {
 "t": "Ciudadano Digital Colombia",
@@ -259,72 +329,96 @@
 "f": "2009",
 "cod": "SGCV20091515466",
 "img": null,
-"inv": false
+"inv": false,
+"tema": "Sistemas y seguridad",
+"a": "2009"
 },
 {
 "t": "Storage",
 "e": "Intel",
 "f": "2.º sem. 2009",
-"img": 12
+"img": 12,
+"tema": "Sistemas y seguridad",
+"a": "2009"
 },
 {
 "t": "Economía de Energía",
 "e": "Intel",
 "f": "1.er sem. 2009",
-"img": 13
+"img": 13,
+"tema": "Sistemas y seguridad",
+"a": "2009"
 },
 {
 "t": "Administración de TI",
 "e": "Intel",
 "f": "1.er sem. 2009",
-"img": 14
+"img": 14,
+"tema": "Sistemas y seguridad",
+"a": "2009"
 },
 {
 "t": "Administración Integrada",
 "e": "Intel",
 "f": "1.er sem. 2009",
-"img": 15
+"img": 15,
+"tema": "Sistemas y seguridad",
+"a": "2009"
 },
 {
 "t": "Conectividad Inalámbrica",
 "e": "Intel",
 "f": "1.er sem. 2009",
-"img": 16
+"img": 16,
+"tema": "Sistemas y seguridad",
+"a": "2009"
 },
 {
 "t": "Trabajo Remoto",
 "e": "Intel",
 "f": "1.er sem. 2009",
-"img": 17
+"img": 17,
+"tema": "Sistemas y seguridad",
+"a": "2009"
 },
 {
 "t": "Semana de Python en la Práctica, 8 horas. Daxus Latam",
 "e": "Otros",
 "f": "May 2025",
-"img": 18
+"img": 18,
+"tema": "Programación y bases de datos",
+"a": "2025"
 },
 {
 "t": "Certificación internacional e-Citizen",
 "e": "Otros",
 "f": "Jun 2010",
-"img": 19
+"img": 19,
+"tema": "Sistemas y seguridad",
+"a": "2010"
 },
 {
 "t": "Jóvenes al Cuidado de las Regalías, 49 horas. Corporación Ocasa",
 "e": "Otros",
 "f": "Jul 2009",
-"img": 20
+"img": 20,
+"tema": "Congresos y gestión pública",
+"a": "2009"
 },
 {
 "t": "7.º Congreso Nacional de Estudiantes de Ingeniería de Sistemas, Medellín",
 "e": "Otros",
 "f": "Mar 1998",
-"img": 21
+"img": 21,
+"tema": "Congresos y gestión pública",
+"a": "1998"
 },
 {
 "t": "V Congreso Nacional de Estudiantes de Ingeniería de Sistemas, Barranquilla",
 "e": "Otros",
 "f": "Mar 1996",
-"img": 22
+"img": 22,
+"tema": "Congresos y gestión pública",
+"a": "1996"
 }
 ]
