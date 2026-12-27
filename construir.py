@@ -20,6 +20,10 @@ P=[
  "Portal que reúne las herramientas de gestión de una EPS indígena del Caribe colombiano.",
  ["Un solo ingreso, con permisos por módulo.","Auditoría de cuentas, autorizaciones, gestión del riesgo y productividad.","Cruces automáticos de datos para encontrar inconsistencias."],
  "Dirección y desarrollo","Next.js, TypeScript, PostgreSQL","En uso. No se muestran datos de pacientes."),
+("rcv","RCV: ruta cardiovascular","salud","rcv",None,None,
+ "Sistema para seguir mes a mes a los pacientes de riesgo cardiovascular de una EPS indígena, junto con sus prestadores.",
+ ["Un ingreso por perfil: EPS, prestador, promoción y prevención, y soporte.","Captura clínica mensual en 13 pestañas, con clasificación automática del riesgo renal.","Cargue masivo de 125 columnas, con validación previa de errores.","Indicadores, historias clínicas y correos automáticos a los prestadores."],
+ "Diseño, desarrollo y mantenimiento","Next.js, TypeScript, PostgreSQL, Google Cloud Storage","En uso. Solo se muestra la pantalla de ingreso, porque maneja datos de pacientes."),
 ("piyaya","Piyaya: consulta de medicamentos","salud","piyaya",None,None,
  "Consulta de medicamentos por código, con su vigencia ante el INVIMA, precios y alertas.",
  ["Búsqueda por código, nombre o registro sanitario.","Consulta de prestadores y autorizaciones.","Informes y alertas sanitarias."],
@@ -41,7 +45,7 @@ P=[
  ["18.061 eventos y 25.789 personas afectadas en los datos analizados.","Evolución por año y distribución de heridos y asesinados."],
  "Análisis, diseño y desarrollo","JavaScript y gráficos interactivos","Trabajo académico en la UNAD, 2026."),
 ]
-CORTO=dict(bodega="Bodega y maquinaria",obras="Obras civiles",farmared="Inventario en red",prestamos="Gestión de créditos",dusakawi="Dusakawi 360",piyaya="Medicamentos",neumonia="IA en radiografías",aviacion="Seguridad aérea",palmira="Salud en Palmira",conflicto="Conflicto armado")
+CORTO=dict(bodega="Bodega y maquinaria",obras="Obras civiles",farmared="Inventario en red",prestamos="Gestión de créditos",dusakawi="Dusakawi 360",rcv="Ruta cardiovascular",piyaya="Medicamentos",neumonia="IA en radiografías",aviacion="Seguridad aérea",palmira="Salud en Palmira",conflicto="Conflicto armado")
 def caja(p): return f'<a class="caja" href="#{p[0]}"><i class="tapa"></i><i class="lado iz"></i><i class="lado"></i><div class="cara"><img src="img/{p[3]}.jpg" alt=""><span>{CORTO[p[0]]}</span></div></a>'
 def pro(p):
     id,t,cat,img,url,lab,txt,li,rol,tec,est=p
@@ -49,6 +53,18 @@ def pro(p):
     if url: im=f'<a href="{url}" aria-label="{lab}: {t}">{im}</a>'
     b=f'<a class="boton azul" href="{url}">{lab}</a>' if url else ''
     return f'<article class="pro{" estrella" if id=="bodega" else ""}" id="{id}" data-cat="{cat}">{im}<div><h3>{t}</h3><p>{txt}</p><ul>{"".join("<li>"+x+"</li>" for x in li)}</ul><dl class="ficha"><dt>Mi papel</dt><dd>{rol}</dd><dt>Tecnología</dt><dd>{tec}</dd><dt>Estado</dt><dd>{est}</dd></dl>{b}</div></article>'
+import json
+C=json.load(open('cursos.json',encoding='utf-8'))
+ENT=[('Todos',len(C))]+[(e,sum(c['e']==e for c in C)) for e in ['Microsoft','IBM','Google','SENA','Intel','Otros']]
+DIP=[("a1","Especialista en Ciencia de Datos y Analítica","UNAD, abril de 2026"),("a2a","Ingeniero de Sistemas","UNAD, junio de 2006"),("a3a","Tecnólogo en Sistemas","Centrosistemas, 1998"),("a4","Matrícula profesional vigente","COPNIA, certificado de enero de 2026")]
+def diploma(f,t,d): return f'<button type="button" class="ver" data-img="img/certificados/{f}.jpg" data-t="{t}. {d}"><img src="img/certificados/{f}.jpg" alt="" loading="lazy"><b>{t}</b><span>{d}</span></button>'
+def curso(c):
+    v=''
+    if c['img'] is not None: v+=f'<button type="button" class="ver" data-img="img/certificados/c{c["img"]}.jpg" data-t="{c["t"]}">Ver certificado</button>'
+    if c.get('url'): v+=f'<a href="{c["url"]}" target="_blank" rel="noopener">Verificar</a>'
+    if c.get('cod'): v+=f'<span>Código {c["cod"]}</span>'
+    return f'<li data-e="{c["e"]}"{" class=inv" if c.get("inv") else ""}><b>{c["t"]}</b><span>{c["e"]+", " if c["e"]!="Otros" else ""}{c["f"]}</span><div>{v}</div></li>'
+C.sort(key=lambda c:not c.get('inv'))
 T=[("Hoy","Analista de datos, Dusakawi EPSI","Análisis, automatización y desarrollo de herramientas para la gestión en salud.",0),
 ("2018 – 2024","Ingeniero residente, interventor y auditor","Conectividad, obra pública y centros digitales. Control de equipos, materiales y contratistas.",0),
 ("2015 – 2018","Jefe de bodegas y maquinaria, Servimaq","Inventarios, logística, transporte de equipos y personal de bodega y mantenimiento.",1),
@@ -71,15 +87,25 @@ html=f'''<!DOCTYPE html>
 <div class="filtro" role="group" aria-label="Filtrar proyectos">{"".join(f'<button type="button" data-f="{k}" aria-pressed="{"true" if k=="todos" else "false"}">{v}</button>' for k,v in [("todos","Todos"),("inventario","Inventarios y obras"),("finanzas","Finanzas"),("salud","Salud"),("datos","IA y datos")])}</div>
 {"".join(map(pro,P))}</div></section>
 <section class="zona tray" id="trayectoria"><div class="ancho"><h2>De la bodega al código</h2><p>En amarillo, mi experiencia directa en inventarios, bodegas y producción: más de siete años.</p><ol>{"".join(f'<li class="{"clave" if c else ""}"><span>{a}</span><div><b>{b}</b><br>{d}</div></li>' for a,b,d,c in T)}</ol></div></section>
-<section class="zona" id="formacion"><div class="ancho dos"><div><h2>Formación</h2><ul><li><b>Maestría en Ciencia de Datos y Analítica</b>, UNAD. En curso.</li><li><b>Especialización en Inteligencia Artificial</b>, CUN. En curso.</li><li><b>Especialista en Ciencia de Datos y Analítica</b>, UNAD, 2026.</li><li><b>Ingeniero de Sistemas</b>, UNAD, 2006. Matrícula profesional vigente.</li><li><b>Tecnólogo en Sistemas</b>, Centrosistemas, 1998.</li></ul></div>
-<div><h2>Lo que manejo</h2><ul><li><b>Bodega:</b> conteos, existencias, reposición, logística y personal.</li><li><b>Análisis:</b> Excel avanzado, Power BI, SQL, Python y R.</li><li><b>Desarrollo:</b> Next.js, PostgreSQL y automatización de procesos.</li><li><b>Certificados:</b> cursos de Google, IBM, Microsoft y SENA, con enlace de verificación en la hoja de vida.</li><li><b>Conducción e idioma:</b> licencia A2 y C2, inglés intermedio.</li></ul></div></div></section>
+<section class="zona" id="formacion"><div class="ancho"><h2>Formación</h2><p>Dos posgrados en curso, tres títulos y {len(C)} cursos, certificaciones y congresos. Pulse un diploma o un certificado para verlo completo.</p>
+<div class="curso-hoy"><div><b>Maestría en Ciencia de Datos y Analítica</b><span>UNAD. En curso desde junio de 2026</span></div><div><b>Especialización en Inteligencia Artificial</b><span>CUN. En curso desde junio de 2026</span></div></div>
+<div class="diplomas">{"".join(diploma(*d) for d in DIP)}</div>
+<h3 class="sub">Cursos y certificaciones</h3><div class="filtro cur" role="group" aria-label="Filtrar cursos por entidad">{"".join(f'<button type="button" data-e="{k}" aria-pressed="{"true" if k=="Todos" else "false"}">{k} <i>{n}</i></button>' for k,n in ENT)}</div>
+<ul class="cursos">{"".join(map(curso,C))}</ul>
+<p class="nota">Los códigos del SENA se consultan en la <a href="https://sis.senavirtual.edu.co/SIS2/index.php">Oficina Virtual del SENA</a>. En los diplomas se cubrió el número de cédula.</p>
+<h3 class="sub">Lo que manejo</h3><ul class="manejo"><li><b>Bodega</b>Conteos, existencias, reposición, logística y personal.</li><li><b>Análisis</b>Excel avanzado, Power BI, Tableau, SQL, Python y R.</li><li><b>Desarrollo</b>Next.js, PostgreSQL, APIs y automatización de procesos.</li><li><b>Conducción e idioma</b>Licencia A2 y C2. Inglés intermedio.</li></ul></div></section>
+<dialog id="visor" aria-label="Certificado"><button type="button" class="boton claro">Cerrar</button><img alt=""><p></p></dialog>
 <section class="cierre" id="contacto"><div class="ancho"><h2>¿Hablamos de su bodega o de sus datos?</h2><div class="acciones"><a class="boton azul" href="mailto:ingenieronelson@hotmail.com">Escribir a ingenieronelson@hotmail.com</a><a class="boton claro" href="Hoja-de-vida-Nelson-Ruiz.pdf" download>Descargar hoja de vida</a></div></div></section></main>
 <footer><div class="ancho">Nelson Javier Ruiz Lozano. Valledupar, Cesar, Colombia.</div></footer>
 <script>
-const fs=[...document.querySelectorAll('.filtro button')],ps=[...document.querySelectorAll('.pro')];
+const fs=[...document.querySelectorAll('#proyectos .filtro button')],ps=[...document.querySelectorAll('.pro')];
 const filtrar=f=>{{fs.forEach(b=>b.setAttribute('aria-pressed',b.dataset.f===f));ps.forEach(p=>p.hidden=f!=='todos'&&p.dataset.cat!==f)}};
 fs.forEach(b=>b.onclick=()=>filtrar(b.dataset.f));
 document.querySelectorAll('.caja').forEach(c=>c.addEventListener('click',()=>filtrar('todos')));
+const cb=[...document.querySelectorAll('.cur button')],cl=[...document.querySelectorAll('.cursos li')];
+cb.forEach(b=>b.onclick=()=>{{cb.forEach(x=>x.setAttribute('aria-pressed',x===b));cl.forEach(l=>l.hidden=b.dataset.e!=='Todos'&&l.dataset.e!==b.dataset.e)}});
+const vi=document.getElementById('visor');document.querySelectorAll('.ver').forEach(b=>b.onclick=()=>{{const i=vi.querySelector('img');i.src=b.dataset.img;i.alt='Certificado: '+b.dataset.t;vi.querySelector('p').textContent=b.dataset.t;vi.showModal()}});
+vi.onclick=e=>{{if(e.target===vi||e.target.closest('button'))vi.close()}};
 const r=document.getElementById('rack');
 if(matchMedia('(hover:hover) and (min-width:861px) and (prefers-reduced-motion:no-preference)').matches)r.parentElement.addEventListener('pointermove',e=>{{const b=r.parentElement.getBoundingClientRect();r.style.setProperty('--ry',((e.clientX-b.left)/b.width-.5)*22+'deg');r.style.setProperty('--rx',(6-((e.clientY-b.top)/b.height)*7)+'deg')}});
 </script></body></html>'''
