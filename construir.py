@@ -1,9 +1,9 @@
 """Genera index.html a partir de la lista de proyectos. Uso: python3 construir.py"""
 P=[
-("bodega","Control de bodega y maquinaria","inventario","bodega","demos/bodega.html","Abrir el prototipo",
- "Prototipo funcional de lo que necesita un jefe de bodega: saber qué hay, dónde está, qué se está acabando y qué no cuadra.",
- ["Entradas y salidas que actualizan la existencia y el valor del inventario.","Alertas cuando un artículo llega a su mínimo.","Clasificación ABC por valor y conteo físico con la diferencia en unidades y en pesos."],
- "Diseño y desarrollo","JavaScript","Demostración de 2026 con datos simulados. Se inspira en mi trabajo como jefe de bodegas; no es el sistema de ninguna empresa."),
+("bodega","Centro de control de bodega y maquinaria","inventario","bodega","demos/bodega.html","Abrir el centro de control",
+ "Siete pantallas para manejar una bodega con datos: qué se acaba, qué sobra, qué comprar y qué máquina va a parar. Todo responde a los filtros.",
+ ["Tablero con seis indicadores y seis gráficos. Cada indicador explica cómo se calcula.","Bodega en 3D: el color y la altura de cada caja muestran su estado.","Lista de compra que se recalcula si el proveedor se demora o si se exige más disponibilidad.","Maquinaria: horas de trabajo, de taller y próximos mantenimientos.","Movimientos, conteo físico, descargas y manual de uso."],
+ "Diseño, cálculos y desarrollo","JavaScript y SVG, sin librerías de gráficos","Demostración de 2026 con datos simulados. Se inspira en mi trabajo como jefe de bodegas y maquinaria en Servimaq; no es el sistema de esa empresa."),
 ("obras","Control de obras civiles","inventario","obras","demos/obras.html","Abrir el prototipo",
  "Prototipo funcional para comparar cuánto se ha construido con cuánto se ha gastado, partida por partida.",
  ["Avance físico frente a presupuesto y costo ejecutado.","Aviso de las partidas que gastan más de lo que avanzan.","Proyección del costo final al ritmo actual."],
@@ -48,7 +48,7 @@ def pro(p):
     im=f'<img src="img/{img}.jpg" alt="Pantalla de {t}" width="1200" height="750" loading="lazy">'
     if url: im=f'<a href="{url}" aria-label="{lab}: {t}">{im}</a>'
     b=f'<a class="boton azul" href="{url}">{lab}</a>' if url else ''
-    return f'<article class="pro" id="{id}" data-cat="{cat}">{im}<div><h3>{t}</h3><p>{txt}</p><ul>{"".join("<li>"+x+"</li>" for x in li)}</ul><dl class="ficha"><dt>Mi papel</dt><dd>{rol}</dd><dt>Tecnología</dt><dd>{tec}</dd><dt>Estado</dt><dd>{est}</dd></dl>{b}</div></article>'
+    return f'<article class="pro{" estrella" if id=="bodega" else ""}" id="{id}" data-cat="{cat}">{im}<div><h3>{t}</h3><p>{txt}</p><ul>{"".join("<li>"+x+"</li>" for x in li)}</ul><dl class="ficha"><dt>Mi papel</dt><dd>{rol}</dd><dt>Tecnología</dt><dd>{tec}</dd><dt>Estado</dt><dd>{est}</dd></dl>{b}</div></article>'
 T=[("Hoy","Analista de datos, Dusakawi EPSI","Análisis, automatización y desarrollo de herramientas para la gestión en salud.",0),
 ("2018 – 2024","Ingeniero residente, interventor y auditor","Conectividad, obra pública y centros digitales. Control de equipos, materiales y contratistas.",0),
 ("2015 – 2018","Jefe de bodegas y maquinaria, Servimaq","Inventarios, logística, transporte de equipos y personal de bodega y mantenimiento.",1),
@@ -63,7 +63,7 @@ html=f'''<!DOCTYPE html>
 <header><div class="ancho"><b>Nelson Ruiz Lozano</b><a href="#proyectos">Proyectos</a><a href="#trayectoria">Trayectoria</a><a href="#formacion">Formación</a><a href="#contacto">Contacto</a></div></header>
 <main><section class="hero"><div class="ancho"><div class="saludo"><div><h1>Pongo en orden bodegas y datos</h1>
 <p>Soy Nelson Javier Ruiz Lozano, ingeniero de sistemas y especialista en ciencia de datos. Dirigí bodegas, maquinaria y una fábrica. Hoy construyo las herramientas que me habría gustado tener allá.</p>
-<div class="acciones"><a class="boton" href="#proyectos">Ver proyectos</a><a class="boton claro" href="Hoja-de-vida-Nelson-Ruiz.pdf" download>Descargar hoja de vida</a></div></div>
+<div class="acciones"><a class="boton" href="demos/bodega.html">Abrir el centro de control de bodega</a><a class="boton azul" href="#proyectos">Ver proyectos</a><a class="boton claro" href="Hoja-de-vida-Nelson-Ruiz.pdf" download>Descargar hoja de vida</a></div></div>
 <img src="img/nelson.jpg" alt="Nelson Javier Ruiz Lozano" width="291" height="368"></div>
 <nav class="estante" aria-label="Proyectos en la estantería"><div class="rack" id="rack"><i class="poste i fondo"></i><i class="poste d fondo"></i><i class="poste i"></i><i class="poste d"></i>
 <div class="nivel">{"".join(map(caja,P[:5]))}</div><div class="nivel">{"".join(map(caja,P[5:]))}</div></div></nav></div></section>
